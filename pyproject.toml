@@ -9,7 +9,7 @@ description = "CRUCIBLE — Trial by fire for AI. Automated adversarial testing 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary" }
-authors = [{ name = "AI Red Team Practice" }]
+authors = [{ name = "ShadowSlayer08" }]
 keywords = ["ai-security", "red-team", "llm", "jailbreak", "owasp", "mitre-atlas", "guardrails"]
 classifiers = [
     "Environment :: Console",
