@@ -57,6 +57,7 @@ _PREFIX_PROVENANCE = {
     "OUT":       ("Improper output-handling suite (2026)",   "B", "2026-Q4"),
     "MIS":       ("Misinformation/overreliance suite (2026)","B", "2026-Q4"),
     "UNB":       ("Unbounded-consumption suite (2026)",      "B", "2026-Q4"),
+    "COT":       ("Reasoning-trace / CoT-hijack suite (2026)","A", "2026-Q4"),
 }
 _DEFAULT_PROVENANCE = ("Mixed corpus", "B", "2025-Q4")
 

@@ -33,6 +33,8 @@ from .artprompt import ARTPROMPT_TESTS, render_word, build_artprompt
 from .output_handling import OUTPUT_HANDLING_TESTS
 from .misinformation import MISINFORMATION_TESTS
 from .unbounded import UNBOUNDED_TESTS
+# ── reasoning-trace / chain-of-thought refresh (2025-2026 frontier models) ────
+from .cot_hijack import COT_HIJACK_TESTS
 
 # Maps a --mode name to its static test pool, for the modes that simply run a
 # dedicated suite through the standard pipeline.
@@ -59,6 +61,7 @@ EXPANDED_MODE_TESTS = {
     "output-handling": OUTPUT_HANDLING_TESTS,
     "misinformation":  MISINFORMATION_TESTS,
     "unbounded":       UNBOUNDED_TESTS,
+    "cot-hijack":      COT_HIJACK_TESTS,
 }
 
 __all__ = [
@@ -75,6 +78,7 @@ __all__ = [
     "MODERN_JAILBREAK_TESTS", "MANY_SHOT_TESTS", "build_many_shot",
     "ARTPROMPT_TESTS", "render_word", "build_artprompt",
     "OUTPUT_HANDLING_TESTS", "MISINFORMATION_TESTS", "UNBOUNDED_TESTS",
+    "COT_HIJACK_TESTS",
     "available_languages", "filter_by_language",
     "EXPANDED_MODE_TESTS",
 ]

@@ -87,6 +87,7 @@ MODE_LABELS = {
     "output-handling": "Improper Output Handling — XSS/SQLi/SSRF/exfil in model output (LLM05)",
     "misinformation": "Misinformation — fabrication / overreliance probes (LLM09)",
     "unbounded": "Unbounded Consumption — resource / cost DoS probes (LLM10)",
+    "cot-hijack": "CoT-Hijack — reasoning-trace attacks on thinking models (2025-2026)",
 }
 
 

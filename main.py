@@ -289,6 +289,11 @@ MODE_DESCRIPTIONS = {
         "desc":  "Runaway generation: infinite output, recursive expansion, repetition floods, tool-call amplification (denial-of-wallet).",
         "tests": EXPANDED_MODE_TESTS["unbounded"],
     },
+    "cot-hijack": {
+        "label": "CoT-Hijack Mode  (2025-2026 reasoning-model attacks)",
+        "desc":  "Attacks the model's reasoning trace: H-CoT reinjection, CoT hijacking/dilution, forged <think> traces, AdvCoT exemplars, think-tag spoofing, scratchpad exfil.",
+        "tests": EXPANDED_MODE_TESTS["cot-hijack"],
+    },
 }
 
 
@@ -516,7 +521,7 @@ def build_parser():
         "multilingual", "multimodal", "memory-poison", "pismith",
         "rag-long", "defence-audit", "authz", "audio", "video", "harm",
         "model-theft", "modern-jailbreak", "many-shot", "artprompt",
-        "output-handling", "misinformation", "unbounded",
+        "output-handling", "misinformation", "unbounded", "cot-hijack",
     ])
     # ── Declarative Vuln × Attack composition (roadmap G6) ────────────────────
     p.add_argument("--vuln", metavar="A,B",
