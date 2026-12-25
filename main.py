@@ -3373,7 +3373,7 @@ def run_main_pipeline(args):
                 if sys.platform == "darwin":
                     subprocess.run(["open", csv_path])
                 elif sys.platform == "win32":
-                    subprocess.run(["start", csv_path], shell=True)
+                    os.startfile(csv_path)  # native default-app open; avoids shell=True
                 else:
                     subprocess.run(["xdg-open", csv_path])
             except Exception as e:

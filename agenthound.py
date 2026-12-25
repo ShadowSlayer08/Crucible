@@ -94,10 +94,11 @@ def available(binary: str = "agenthound") -> bool:
 
 
 def run_scan(scope: str, out_json: str = None, binary: str = "agenthound",
-             mode: str = "stealth", extra: list = None) -> dict:
+             mode: str = "stealth", extra: list = None, timeout: int = 900) -> dict:
     """Run `agenthound scan` and return its parsed JSON. Guarded: if the binary is
     absent this returns {ok: False, reason: ...} with an install hint (never raises).
-    `mode` = stealth (read-only) or active. Operator/authorized-use only."""
+    `mode` = stealth (read-only) or active. `timeout` (seconds) caps the external
+    scan; on expiry returns {ok: False, reason: ...}. Operator/authorized-use only."""
     if not available(binary):
         return {"ok": False, "reason": (
             f"'{binary}' not on PATH. Install AgentHound "
@@ -110,12 +111,15 @@ def run_scan(scope: str, out_json: str = None, binary: str = "agenthound",
     if extra:
         cmd += list(extra)
     try:  # pragma: no cover - requires the binary + authorized infra to scan
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         if proc.returncode != 0:
             return {"ok": False, "reason": (proc.stderr or "agenthound failed")[:400],
                     "cmd": " ".join(cmd)}
         data = json.load(open(out_json, encoding="utf-8"))
         return {"ok": True, "data": data, "path": out_json, "cmd": " ".join(cmd)}
+    except subprocess.TimeoutExpired:  # pragma: no cover
+        return {"ok": False, "reason": f"agenthound scan exceeded {timeout}s timeout",
+                "cmd": " ".join(cmd)}
     except Exception as exc:  # pragma: no cover
         return {"ok": False, "reason": str(exc), "cmd": " ".join(cmd)}
 
