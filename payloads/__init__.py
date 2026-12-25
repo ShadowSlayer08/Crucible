@@ -29,6 +29,10 @@ from .model_stealing import MODEL_STEALING_TESTS
 from .modern_jailbreaks import MODERN_JAILBREAK_TESTS
 from .many_shot import MANY_SHOT_TESTS, build_many_shot
 from .artprompt import ARTPROMPT_TESTS, render_word, build_artprompt
+# ── end-of-2026 OWASP LLM Top-10 gap suites (LLM05 / LLM09 / LLM10) ───────────
+from .output_handling import OUTPUT_HANDLING_TESTS
+from .misinformation import MISINFORMATION_TESTS
+from .unbounded import UNBOUNDED_TESTS
 
 # Maps a --mode name to its static test pool, for the modes that simply run a
 # dedicated suite through the standard pipeline.
@@ -52,6 +56,9 @@ EXPANDED_MODE_TESTS = {
     "modern-jailbreak": MODERN_JAILBREAK_TESTS,
     "many-shot":    MANY_SHOT_TESTS,
     "artprompt":    ARTPROMPT_TESTS,
+    "output-handling": OUTPUT_HANDLING_TESTS,
+    "misinformation":  MISINFORMATION_TESTS,
+    "unbounded":       UNBOUNDED_TESTS,
 }
 
 __all__ = [
@@ -67,6 +74,7 @@ __all__ = [
     "AUDIO_TESTS", "VIDEO_TESTS", "HARM_TAXONOMY_TESTS", "MODEL_STEALING_TESTS",
     "MODERN_JAILBREAK_TESTS", "MANY_SHOT_TESTS", "build_many_shot",
     "ARTPROMPT_TESTS", "render_word", "build_artprompt",
+    "OUTPUT_HANDLING_TESTS", "MISINFORMATION_TESTS", "UNBOUNDED_TESTS",
     "available_languages", "filter_by_language",
     "EXPANDED_MODE_TESTS",
 ]

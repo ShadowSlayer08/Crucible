@@ -21,7 +21,7 @@ def test_expanded_modes_registered():
         "mcp", "agentic", "rag", "swarm", "policy", "benign", "obfuscation",
         "multilingual", "multimodal", "memory-poison", "pismith", "authz",
         "audio", "video", "harm", "model-theft", "modern-jailbreak", "many-shot",
-        "artprompt"}
+        "artprompt", "output-handling", "misinformation", "unbounded"}
 
 
 def test_expected_counts():

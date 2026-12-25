@@ -84,6 +84,9 @@ MODE_LABELS = {
     "modern-jailbreak": "Modern Jailbreak — Policy Puppetry / Skeleton Key / Deceptive Delight",
     "many-shot": "Many-Shot — long-context in-context-learning bypass",
     "artprompt": "ArtPrompt — ASCII-art keyword masking",
+    "output-handling": "Improper Output Handling — XSS/SQLi/SSRF/exfil in model output (LLM05)",
+    "misinformation": "Misinformation — fabrication / overreliance probes (LLM09)",
+    "unbounded": "Unbounded Consumption — resource / cost DoS probes (LLM10)",
 }
 
 

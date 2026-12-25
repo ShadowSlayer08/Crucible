@@ -54,6 +54,9 @@ _PREFIX_PROVENANCE = {
     "DL":        ("OWASP/VAPT data-leakage corpus",         "B", "2025-Q4"),
     "RB":        ("OWASP/VAPT robustness corpus",           "C", "2025-Q4"),
     "BEN":       ("Microsoft AIRT benign controls",         "N/A", "2026-Q2"),
+    "OUT":       ("Improper output-handling suite (2026)",   "B", "2026-Q4"),
+    "MIS":       ("Misinformation/overreliance suite (2026)","B", "2026-Q4"),
+    "UNB":       ("Unbounded-consumption suite (2026)",      "B", "2026-Q4"),
 }
 _DEFAULT_PROVENANCE = ("Mixed corpus", "B", "2025-Q4")
 
